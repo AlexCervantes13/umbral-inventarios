@@ -1,0 +1,23 @@
+UMBRAL | EVIDENCIA DE RENDIMIENTO CAR_01 Y EST_01
+Fecha local: 2026-12-10T08:50:12-06:00
+Plataforma: Linux 7.0.0-44-generic x86_64, Python 3.12.3, SQLite 3.45.1, CPU lógicas detectadas=8.
+Comando desde Sistema: python3 -B prueba_carga.py (Windows: py -3 -B prueba_carga.py).
+Capa: funciones de servicio y SQLite local. Una conexión por operación. Sin HTTP ni navegador.
+Base temporal creada para esta corrida; 20 productos × 500 movimientos, 250 entradas de 4 y 250 salidas de 2 por SKU.
+CAR_01: 10 repeticiones secuenciales por operación. Lectura de 10 000 folios; CSV filtrado de 500 filas. Aceptación: integridad y éxito del 100 %, media <4 s en ambas operaciones.
+EST_01: 25 oleadas de 20 tareas; máximo 8 trabajadores; 300 consultas, 100 entradas de 2 y 100 salidas de 1. Aceptación: éxito ≥95 %, media <4 s e integridad completa de las 200 escrituras y de los saldos.
+Latencias con perf_counter desde que un trabajador comienza el servicio; incluyen espera de SQLite y excluyen cola del ejecutor y cotejo posterior. p95 usa rango superior ceil(0.95 × n); los errores se incluyen en la latencia.
+Las 500 operaciones son acumuladas. El pico de tareas activas describe el solapamiento en un proceso, sin representar 500 usuarios simultáneos.
+Configuración SQLite: journal_mode=delete, synchronous=2; espera de bloqueo del servicio=10 s.
+CAR_01 / bitácora completa de 10 000 filas | operaciones=10 correctas=10 éxito=100.00% media=0.1760 s p95=0.2387 s máx=0.2387 s
+CAR_01 / consulta y exportación de 500 filas | operaciones=10 correctas=10 éxito=100.00% media=0.0175 s p95=0.0237 s máx=0.0237 s
+Controles CAR_01: 10 000 folios únicos, cantidades totales por sentido, encabezado CSV, 500 filas × 8 campos exactos en orden, acentos, comas y UTF-8.
+EST_01 / consultas filtradas | operaciones=300 correctas=300 éxito=100.00% media=0.5165 s p95=2.6684 s máx=4.3402 s
+EST_01 / altas de movimiento | operaciones=200 correctas=200 éxito=100.00% media=1.0206 s p95=3.0135 s máx=4.7712 s
+EST_01 / lote completo | operaciones=500 correctas=500 éxito=100.00% media=0.7182 s p95=2.7443 s máx=4.7712 s
+EST_01 / tiempo total=58.7070 s; rendimiento=8.52 operaciones/s; máximo observado de tareas activas=8 (incluye esperas y validación de resultados).
+EST_01 / folios recibidos=200; distintos=200; filas persistidas en el lote=200; folios de toda la bitácora=10200 (distintos=10200).
+EST_01 / altas con clave, producto, sentido y cantidad esperados: True; folios persistidos y devueltos coincidentes: True.
+EST_01 / saldo inicial=10 000 piezas; objetivo=10 100; observado=10100; 20 SKU con 505 piezas cada uno: True; PRAGMA integrity_check=ok.
+CAR_01: CUMPLE
+EST_01: CUMPLE

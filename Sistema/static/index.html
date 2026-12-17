@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193c33">
+  <title>Umbral · Control de inventarios</title>
+  <link rel="icon" type="image/svg+xml" href="/static/umbral.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-resumen" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3.5 7.8 12 12l8.5-4.2M12 12v8.5M7.6 5.3l8.7 4.4"/></symbol>
+    <symbol id="i-movimientos" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-reposicion" viewBox="0 0 24 24"><path d="M3 18.5 9 12l4 3 8-10m-6 0h6v6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 10.5h16"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11H3zM7 20V11h10v9M7 15h10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 20H3zM12 9v5m0 2v.5"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1L20 7.5a2.8 2.8 0 0 0-4-4L4.9 15z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h17M8 15v-3m5 3V8m5 7v-5"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 7M21 4v7h-7"/></symbol>
+  </svg>
+  <a href="#contenido" class="skip">Ir al contenido</a>
+  <aside class="sidebar">
+    <a href="#resumen" class="brand" aria-label="Umbral, ir al resumen">
+      <img src="/static/umbral.svg" width="38" height="38" alt=""><span>Umbral</span>
+    </a>
+    <div class="side-rule"></div>
+    <div class="nav-label">Inventario</div>
+    <nav aria-label="Secciones del inventario" id="navigation"></nav>
+    <div class="warehouse">
+      <div class="warehouse-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></div>
+      <div><strong>Almacén local</strong><small>Papelería</small></div>
+    </div>
+  </aside>
+  <main id="contenido" tabindex="-1">
+    <div class="topbar"><div class="crumb"><span>Inventario</span><span class="slash">/</span><strong id="crumb-page">Resumen</strong></div><div class="today" id="today"></div></div>
+    <div id="page"><p class="loading" role="status">Cargando inventario…</p></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Activa JavaScript en tu navegador para gestionar el inventario.</noscript>
+</body>
+</html>

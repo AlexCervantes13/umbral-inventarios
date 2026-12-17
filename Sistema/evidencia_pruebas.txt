@@ -1,0 +1,53 @@
+UMBRAL · EVIDENCIA VER_01
+Ejecución local del 28 de noviembre de 2026
+Python 3.12.3, SQLite 3.45.1, Linux. Comando: python3 -B -m unittest -v
+
+test_CP_01_alta_y_persistencia (test_inventario.PruebasInventario.test_CP_01_alta_y_persistencia)
+Un catálogo nuevo inicia en cero y sobrevive a la reapertura. ... ok
+test_CP_02_unicidad_sku (test_inventario.PruebasInventario.test_CP_02_unicidad_sku)
+El SKU es único al normalizar espacios y mayúsculas. ... ok
+test_CP_03_edicion_trazable (test_inventario.PruebasInventario.test_CP_03_edicion_trazable)
+Admite nuevos plazos y preserva identidad y unidad histórica. ... ok
+test_CP_04_entradas_salidas_folios (test_inventario.PruebasInventario.test_CP_04_entradas_salidas_folios)
+Una entrada de 10 y una salida de 3 dejan 7 y dos folios. ... ok
+test_CP_05_stock_insuficiente (test_inventario.PruebasInventario.test_CP_05_stock_insuficiente)
+Se revierte una salida de 6 cuando quedan 5. ... ok
+test_CP_06_reintento_idempotente (test_inventario.PruebasInventario.test_CP_06_reintento_idempotente)
+Repetir una operación idéntica conserva el folio original. ... ok
+test_CP_07_colision_de_clave (test_inventario.PruebasInventario.test_CP_07_colision_de_clave)
+Reutilizar una clave con datos distintos informa conflicto. ... ok
+test_CP_08_datos_invalidos (test_inventario.PruebasInventario.test_CP_08_datos_invalidos)
+Rechaza cantidades inválidas, producto ausente y campos inesperados. ... ok
+test_CP_09_salidas_concurrentes (test_inventario.PruebasInventario.test_CP_09_salidas_concurrentes)
+Dos retiros simultáneos de 4 sobre saldo 5 dejan una unidad. ... ok
+test_CP_10_serie_diaria_cerrada (test_inventario.PruebasInventario.test_CP_10_serie_diaria_cerrada)
+Agrega solo salidas de días cerrados e incluye días en cero. ... ok
+test_CP_11_inicio_sin_historial (test_inventario.PruebasInventario.test_CP_11_inicio_sin_historial)
+En el alta no hay pronóstico y en tres días usa promedio inicial. ... ok
+test_CP_12_reposicion_y_empate (test_inventario.PruebasInventario.test_CP_12_reposicion_y_empate)
+Cuatro resmas diarias y saldo 12 producen umbral 24 y sugerencia 40. ... ok
+test_CP_13_seleccion_por_error (test_inventario.PruebasInventario.test_CP_13_seleccion_por_error)
+Tras un salto de consumo gana el suavizado con menor MAE. ... ok
+test_CP_14_filtros_bitacora (test_inventario.PruebasInventario.test_CP_14_filtros_bitacora)
+Combina SKU, tipo y fechas inclusivas y detecta intervalos invertidos. ... ok
+test_CP_15_csv_legible (test_inventario.PruebasInventario.test_CP_15_csv_legible)
+El CSV conserva comas y acentos y trata una nota de fórmula como texto. ... ok
+test_CP_16_servicio_http (test_inventario.PruebasInventario.test_CP_16_servicio_http)
+Prueba la API real, desde el alta hasta la descarga y un rechazo. ... 127.0.0.1 - - [28/Nov/2026 20:59:26] "POST /api/productos HTTP/1.1" 201 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "POST /api/movimientos HTTP/1.1" 201 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "POST /api/movimientos HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "GET /api/estado HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "GET /api/movimientos?producto_id=2&tipo=entrada HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "GET /api/exportar.csv?producto_id=2&tipo=entrada HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 20:59:27] "POST /api/movimientos HTTP/1.1" 409 -
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 13.258s
+
+OK
+
+
+VER_02 · Pruebas funcionales en Google Chrome, base demo temporal, 28/11/2026
+PA_01–05 OK. Movimiento registrado · Folio 0305. Saldo 52, sugerencia 0. Retiro 53 rechazado. CSV con una recepción de 40.
+Se verificaron además navegación a cuatro vistas, alta, edición, búsqueda, entrada/salida, filtrado, exportación, recarga y vista móvil de 390 píxeles.

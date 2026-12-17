@@ -1,0 +1,12 @@
+Inicio | 2026-12-10T08:50:22-06:00
+Entorno | Linux x86_64, Python 3.12.3, SQLite 3.45.1, websockets 10.4. Base y perfil temporales.
+CONTROL_LOCAL | APROBADA | Dirección real de escucha del servidor: 127.0.0.1 (interfaz de bucle local).
+Navegador | Chrome/158.0.8127.88
+PA_01 | APROBADA | Resumen inicial: 12 referencias, 4 por revisar, 1 agotada.
+PA_02 | APROBADA | PAP-001: 12 resmas, ritmo 4 al día, punto de reorden 24, sugerencia 40.
+PA_03 | APROBADA | Entrada de 40 con folio 305; saldo 52, estado Estable, sugerencia 0.
+PA_04 | APROBADA | Bitácora y CSV descargado: un registro de entrada de hoy, folio 305, PAP-001, 40 resmas.
+PA_05 | APROBADA | Salida de 53: «Existencias insuficientes. Hay 52 unidades disponibles.»; el catálogo conserva 52.
+AUTO_01 | APROBADA | Nombre vacío: validación nativa valueMissing, foco en nombre, 0 coincidencias tras cancelar. Alta de UIF-050 correcta. Búsqueda por «uif-050» y por «carpeta de verificacion»: una ficha «Carpeta de verificación», saldo 0.
+AUTO_02 | APROBADA | Edición de PAP-002 (Cartulina blanca): plazo 3 → 8 y seguridad 2 → 4. Tras recarga sin caché y nueva búsqueda, la ficha muestra plazo 8, seguridad 4 y el mismo SKU.
+Resultado | 2 automatizadas, 5 de aceptación y 1 control local completados.
